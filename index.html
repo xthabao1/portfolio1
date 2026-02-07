@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Personal Introduction</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content">
+            <h2 id="welcomeText">Welcome</h2>
+        </div>
+    </div>
+
+    <!-- Guest Check Modal -->
+    <div id="guestModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="guestQuestion">Are you guest?</h2>
+            <div class="modal-buttons">
+                <button id="yesBtn" class="btn-primary">
+                    <i class="fas fa-user"></i> Yes
+                </button>
+                <button id="loginBtn" class="btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> No, I will log in
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="loginTitle">Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> <span id="passwordLabel">Password:</span>
+                    </label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> <span id="loginBtnText">Login</span>
+                </button>
+                <p id="loginError" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="mainContainer" class="hidden">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="avatar-container">
+                    <img id="avatarImg" src="https://via.placeholder.com/150" alt="Avatar">
+                    <button id="changeAvatarBtn" class="edit-btn hidden">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <input type="file" id="avatarInput" accept="image/*" class="hidden">
+                </div>
+                
+                <h1 id="displayName" contenteditable="false">Your Name</h1>
+                
+                <p id="shortBio" contenteditable="false">Short introduction about yourself</p>
+            </div>
+
+            <div class="info-section">
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <label id="emailLabel">Email</label>
+                        <span id="emailValue" contenteditable="false">email@example.com</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <label id="phoneLabel">Phone Number</label>
+                        <span id="phoneValue" contenteditable="false">+1 234 567 890</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <div>
+                        <label id="birthdayLabel">Birthday</label>
+                        <span id="birthdayValue" contenteditable="false">01/01/2000</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <label id="addressLabel">Address</label>
+                        <span id="addressValue" contenteditable="false">New York, USA</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="saveBtn" class="btn-save hidden">
+                <i class="fas fa-save"></i> <span id="saveBtnText">Save Changes</span>
+            </button>
+            <button id="logoutBtn" class="btn-logout hidden">
+                <i class="fas fa-sign-out-alt"></i> <span id="logoutBtnText">Logout</span>
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navigation Tabs -->
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="about">
+                    <i class="fas fa-user"></i> <span id="aboutTab">About</span>
+                </button>
+                <button class="tab-btn" data-tab="resume">
+                    <i class="fas fa-file-alt"></i> <span id="resumeTab">Resume</span>
+                </button>
+                <button class="tab-btn" data-tab="contact">
+                    <i class="fas fa-envelope"></i> <span id="contactTab">Contact</span>
+                </button>
+            </nav>
+
+            <!-- Tab Contents -->
+            <div class="tab-content">
+                <!-- About Tab -->
+                <div id="aboutContent" class="tab-pane active">
+                    <h2 id="aboutTitle">About Me</h2>
+                    <div id="aboutText" contenteditable="false" class="editable-content">
+                        Hello! I'm passionate about technology and always eager to learn new things. 
+                        I have experience in web development and want to contribute value to the community.
+                    </div>
+                </div>
+
+                <!-- Resume Tab -->
+                <div id="resumeContent" class="tab-pane">
+                    <h2 id="resumeTitle">Resume</h2>
+                    <div id="timelineContainer" class="timeline">
+                        <!-- Timeline items will be added here -->
+                    </div>
+                    <button id="addTimelineBtn" class="btn-add hidden">
+                        <i class="fas fa-plus"></i> <span id="addTimelineBtnText">Add New Item</span>
+                    </button>
+                </div>
+
+                <!-- Contact Tab -->
+                <div id="contactContent" class="tab-pane">
+                    <h2 id="contactTitle">Contact</h2>
+                    <div id="contactIntro" contenteditable="false" class="editable-content">
+                        Feel free to contact me if you have any questions or suggestions!
+                    </div>
+                    
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="fullName">
+                                <i class="fas fa-user"></i> <span id="fullNameLabel">Full Name</span>
+                            </label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="emailAddress">
+                                <i class="fas fa-envelope"></i> <span id="emailAddressLabel">Email Address</span>
+                            </label>
+                            <input type="email" id="emailAddress" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">
+                                <i class="fas fa-comment"></i> <span id="messageLabel">Your Message</span>
+                            </label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> <span id="sendMessageBtnText">Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <button class="image-modal-close" id="imageModalClose">×</button>
+        <img id="imageModalImg" src="" alt="Full size image">
+    </div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
